@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-ui="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grow a Garden 2 Stock &amp; Weather Predictor</title>
+    <meta name="description" content="Live Grow a Garden seed and gear shop stock predictor. See exactly what restocks next and when, with a live countdown for every item.">
+    <meta name="theme-color" content="#10b981">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" type="image/png" href="logo_raccoon.png">
+    <link rel="shortcut icon" href="logo_raccoon.png">
+</head>
+
+<body>
+    <div class="sky" data-sky="" aria-hidden="true">
+        <div class="sky__grad" data-sky-grad="" style="background: linear-gradient(rgb(143, 214, 239) 0%, rgb(205, 238, 221) 100%);"></div>
+        <div class="sky__stars" data-sky-stars="" style="opacity: 0;"></div>
+        <div class="sky__clouds" data-sky-clouds="">
+            <span class="cloud cloud--a"></span>
+            <span class="cloud cloud--b"></span>
+            <span class="cloud cloud--c"></span>
+        </div>
+        <div class="sky__celestial">
+            <div class="sky__sun" data-sky-sun="" style="left: 82.3556%; top: 51.4%; opacity: 1;"></div>
+            <div class="sky__moon" data-sky-moon="" style="left: 17.6444%; top: 120%; opacity: 0;"></div>
+        </div>
+        <div class="sky__glow" data-sky-glow="" style="opacity: 0.257333;"></div>
+    </div>
+
+    <main class="app-container">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            </svg>
+            <span></span>
+        </a>
+
+
+        <section class="hero-section">
+            <h1 class="hero-title logo-header">
+                <img src="logo.png" alt="Grow a Garden 2" class="header-logo-img">
+                <span class="highlight">Predictor</span>
+            </h1>
+            <p class="hero-subtitle">Grow a Garden 2 Stock &amp; Weather Control Deck</p>
+        </section>
+
+        <section class="console-widget">
+            <div class="console-tabs">
+                <button class="tab-btn active" id="tabSeeds" data-tab="seeds">Seed Shop</button>
+                <button class="tab-btn" id="tabGears" data-tab="gears">Gear Shop</button>
+                <button class="tab-btn" id="tabWeather" data-tab="weather">Weather</button>
+            </div>
+
+            <div class="status-panel" id="shopHead">
+                <div class="status-info">
+                    <div class="status-icon-wrapper">
+                        <svg id="leafIcon" class="icon-svg" width="32" height="32" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 19c0-7 5-13 14-14 0 9-6 14-14 14z" fill="var(--active-color, #10b981)" stroke="var(--border-color, rgba(16, 185, 129, 0.4))" stroke-width="1.6"></path>
+                            <path d="M6 18C9 14 13 11 17 9" stroke="var(--border-color, rgba(16, 185, 129, 0.4))" stroke-width="1.4" stroke-linecap="round"></path>
+                        </svg>
+                        <img id="gearIcon" class="icon-img" width="32" height="32" style="display:none;" alt="Icon">
+                    </div>
+                    <div class="status-details">
+                        <h2 class="status-title" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <span id="shopTitle">Seed Shop</span>
+                            <div id="weatherPhaseBadge" class="phase-chip" style="display:none;">
+                                <span class="phase-icon" id="phaseIcon"></span>
+                                <span class="phase-text" id="phaseText">Day • Sunset in 0:00</span>
+                            </div>
+                        </h2>
+                        <p class="status-subtitle-text">
+                            <span class="pulse-indicator"></span>
+                            <span id="headLabel">Restock in</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="countdown-display">
+                    <span id="globalCountdown" class="countdown-value">3m 13s</span>
+                </div>
+            </div>
+
+            <div id="consoleFooterControls" class="console-footer-controls">
+                <button class="srk" id="restockTriggerBtn" type="button" aria-haspopup="dialog" aria-label="Open seed restock tracker">
+                    <span class="srk__text">
+                    </span>
+                    <span class="srk__chev" aria-hidden="true">›</span>
+                </button>
+
+                <div id="sortControlsContainer" class="sort-controls-container">
+                    <label for="sortSelect" class="sort-label">Sort by:</label>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="default">Default</option>
+                        <option value="instock">In-Stock First</option>
+                        <option value="rarity-asc">Rarity (Low to High)</option>
+                        <option value="rarity-desc">Rarity (High to Low)</option>
+                        <option value="price-asc">Price (Low to High)</option>
+                        <option value="price-desc">Price (High to Low)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid-section">
+            <div id="rows" class="cards-grid">
+                <div class="row in-stock-highlight">
+                    <div class="next-badge">In <span class="cd">3m 13s</span> | x4</div>
+                    <div class="top">
+                        <div class="iconbox">
+                            <img class="sun" src="https://tr.rbxcdn.com/180DAY-0b6f70a52eedef45dd50dc1aa321bedd/150/150/Image/Png/noFilter" alt="" loading="lazy">
+                            <img class="ico" src="https://tr.rbxcdn.com/180DAY-444716f059dd0d2f688a8246ae810977/150/150/Image/Png/noFilter" alt="Carrot" loading="lazy">
+                        </div>
+                        <div class="mid">
+                            <div class="titan name out">Carrot Seed</div>
+                            <div class="stock">x4 in Stock</div>
+                        </div>
+                    </div>
+                    <div class="bottom">
+                        <div class="price out-sm">1¢</div>
+                        <div class="rar out-sm" style="background:linear-gradient(180deg,#9a9a9f,#9a9a9fcc)">Common</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="empty" class="empty-state hidden">
+            </div>
+        </section>
+
+        <section id="weatherNote" class="weather-note hidden">
+            <div class="note-badge">Server Synchronized</div>
+            <p class="note-desc">Predictions assume standard cycle schedules. Random server weather events are force-triggered by host servers.</p>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>Grow a Garden 2 Stock Predictor</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="pets.js"></script>
+    <script src="sort.js"></script>
+    <script src="restock.js"></script>
+    <script src="sky-sync.js"></script>
+</body>
+</html>
